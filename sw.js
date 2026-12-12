@@ -1,0 +1,4 @@
+const C='mushaf-w3b8',F=["./", "index.html", "data.js", "glossary.js", "font.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png", "r_shubah.js", "r_qalun.js", "r_warsh.js", "f_warsh.ttf", "r_bazzi.js", "r_qunbul.js", "r_duri.js", "r_susi.js", "r_warsh2.js", "r_ruways.js", "r_jammaz.js","r_hisham.js","r_ibndhakwan.js","r_khalaf.js","r_khallad.js","r_abuharith.js","r_durikisai.js","r_ibnwardan.js","r_rawh.js","r_idris.js","r_ishaq.js", "f_pdf.ttf"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mushaf-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request))));

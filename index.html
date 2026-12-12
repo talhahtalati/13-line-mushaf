@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14503f"><title>Qira'at Mushaf</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Qira'at"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face{font-family:indo;src:url(font.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d2bf;color:#1c1a15;font-family:system-ui,sans-serif}
+header{position:fixed;top:0;left:0;right:0;height:calc(48px + env(safe-area-inset-top,0px));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);background:#14503f;color:#fff;display:flex;align-items:center;justify-content:space-between;padding-left:12px;padding-right:12px;z-index:3}
+header .hl{display:flex;gap:6px}
+#where{font-size:13px;white-space:nowrap}
+.list .sel{background:#f3df9b}
+.now{background:#f4ead0;border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:26px;text-align:center;line-height:2}
+.now small{display:block;font:12px system-ui}
+header button,.close{background:none;border:1px solid #ffffff66;color:inherit;border-radius:8px;padding:6px 12px;font-size:14px}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+main{position:fixed;top:calc(48px + env(safe-area-inset-top,0px));left:0;right:0;bottom:0;display:flex;direction:rtl;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.sheet{background:#fbf6e9;padding:6px;width:100%;max-width:var(--pw,100%);height:100%;max-height:var(--ph,100%);display:flex;flex-direction:column}
+.frame{border:3px double #14503f;padding:2px 7px;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.num{text-align:center;font-size:12px;color:#6b6450;padding-top:3px}
+.line{font-family:var(--qf,indo),serif;direction:rtl;height:calc(100%/13);flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;border-bottom:1px solid #14503f2e;padding:0 5px}
+.line:last-child{border:0}
+.line.c{justify-content:center;gap:.28em}
+.line.s{justify-content:center;background:#14503f14}
+.gl .line.s{font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif}
+.w{position:relative;line-height:1.5;unicode-bidi:isolate}
+.dim{opacity:.35}
+.n b{display:flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border:1.5px solid #14503f;border-radius:50%;font:700 .5em/1 serif;color:#14503f;margin:0 .1em}
+.n{display:flex;align-items:center;font-size:1em}
+.n b{width:1.9em;height:1.9em}
+.q{cursor:pointer;border-bottom:2px solid}
+.dots{position:absolute;top:-.12em;left:50%;transform:translateX(-50%);display:flex;direction:rtl;gap:1px;pointer-events:none}
+.dots i{width:.17em;height:.17em;min-width:3px;min-height:3px;border-radius:50%}
+.q.on{background:#f3df9b}
+.plain .q{border-bottom-color:transparent!important;cursor:default}
+.switch{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 12px;margin-bottom:12px;background:#fff;border:1px solid #14503f55;border-radius:8px;font-size:14px;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:#14503f}
+.veil{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.veil.open{display:flex}
+.box{background:#fffdf7;min-height:0;border-radius:14px;width:100%;max-width:480px;max-height:75vh;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#14503f;color:#fff;gap:8px}
+.body{overflow:auto;padding:12px 14px;overscroll-behavior:contain}
+.ar{direction:rtl;line-height:1.9}
+.card+.card{border-top:2px solid #14503f33;margin-top:14px;padding-top:12px}
+.head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.head b{font-size:24px}
+.tag{color:#fff;border-radius:20px;padding:2px 10px;font-size:12px}
+.mq-detail-label{font-weight:700;color:#14503f;margin:10px 0 4px;font-size:14px}
+.mq-detail-entry,.mq-detail-plain{padding:5px 0;border-bottom:1px solid #0001;font-size:15px}
+.mq-detail-note{background:#f4ead0;border-radius:8px;padding:8px;margin-top:10px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.row button{border:1px solid #14503f55;background:#fff;border-radius:8px;padding:9px 13px;font-size:14px}
+.row input{width:90px;padding:8px;font-size:16px;border:1px solid #14503f55;border-radius:8px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px;border:1px solid #14503f55;background:#fff;border-radius:8px;font-size:14px}
+.tabs .sel{background:#14503f;color:#fff}
+input.wide{width:100%;padding:9px;font-size:16px;border:1px solid #14503f55;border-radius:8px;margin-bottom:10px}
+.list button{display:flex;justify-content:space-between;width:100%;padding:10px 4px;background:none;border:0;border-bottom:1px solid #0001;font-size:14px}
+.nm{font-size:18px}
+select{padding:8px;font-size:16px;max-width:180px}
+.term{padding:9px 0;border-bottom:1px solid #0001;font-size:14px;line-height:1.5}
+.th{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:3px}
+.th b{font-size:18px;color:#14503f}
+.gh{margin-top:14px}
+h3{font-size:14px;margin:4px 0 8px;color:#14503f}
+.key{display:flex;align-items:center;gap:6px;font-size:14px;direction:rtl}
+.key i{width:11px;height:11px;border-radius:50%}
+</style></head><body>
+<header><button id="menu">Contents</button><span id="where"></span><span class="hl"><button id="riwb">Hafs</button><button id="keyb">Key</button></span></header>
+<main id="main"></main>
+<div class="veil" id="veil"><div class="box" role="dialog" aria-modal="true"><div class="bar"><span id="title"></span><button class="close" id="x">Close</button></div><div class="body" id="body"></div></div></div>
+<script src="data.js"></script>
+<script src="glossary.js"></script>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let RIW_KEY=store.get('riw')||'hafs';
+function startApp(){
+history.replaceState(null,'');
+const RIWS=[['hafs','Hafs','حفص عن عاصم'],['shubah','Shu\'bah','شعبة عن عاصم'],['qalun','Qalun','قالون عن نافع'],['warsh','Warsh','ورش عن نافع'],['warsh2','Warsh 2','ورش عن نافع'],['bazzi','al-Bazzi','البزي عن ابن كثير'],['qunbul','Qunbul','قنبل عن ابن كثير'],['duri','al-Duri','الدوري عن أبي عمرو'],['susi','al-Susi','السوسي عن أبي عمرو'],['hisham','Hisham','هشام عن ابن عامر'],['ibndhakwan','Ibn Dhakwan','ابن ذكوان عن ابن عامر'],['khalaf','Khalaf','خلف عن حمزة'],['khallad','Khallad','خلاد عن حمزة'],['abuharith','Abu al-Harith','أبو الحارث عن الكسائي'],['durikisai','al-Duri (Kisai)','الدوري عن الكسائي'],['jammaz','Ibn Jammaz','ابن جماز عن أبي جعفر'],['ibnwardan','Ibn Wardan','ابن وردان عن أبي جعفر'],['ruways','Ruways','رويس عن يعقوب'],['rawh','Rawh','روح عن يعقوب'],['idris','Idris','إدريس عن خلف العاشر'],['ishaq','Ishaq','إسحاق عن خلف العاشر']];
+const RIW_=window.RIW,CUR=RIWS.find(x=>x[0]===RIW_KEY),QF=RIW_?'q_'+RIW_KEY:'indo';
+if(RIW_){const f=document.createElement('style');f.textContent=`@font-face{font-family:${QF};src:url(${RIW_.font||'f_'+RIW_KEY+'.ttf'});font-display:block}`;document.head.append(f);document.documentElement.style.setProperty('--qf',QF)}
+const SURAHS=RIW_?RIW_.surahs:DATA.surahs,hafsAt={};
+const GL=RIW_&&RIW_.glyph;if(GL)document.body.classList.add('gl');
+function put(x,t){if(GL&&!/[\uE000-\uEFFF]/.test(t)){x.style.fontFamily="'Amiri','Noto Naskh Arabic',serif";x.textContent=t;return}if(!GL||!/[\uF000-\uF0FF]/.test(t)){x.textContent=t;return}
+ let cur=null,col='';for(const ch of t){const c=ch.charCodeAt(0);if(c>=0xF000&&c<=0xF0FF){const k=c-0xF000;col=k?RIW_.pal[k]:'';cur=null;continue}
+  if(col){if(!cur){cur=document.createElement('span');cur.style.color=col;x.append(cur)}cur.append(ch)}else x.append(ch)}}
+DATA.pages.forEach((p,i)=>p.forEach(l=>{if(l[0]!=='s'&&l[0]!=='b')for(const w of l[1])if(!(w[1] in hafsAt))hafsAt[w[1]]=i}));
+const P=(RIW_||DATA).pages,N=P.length,ayahAt={},surahAt={};
+const pages=P.map((p,i)=>{p.forEach(l=>{if(l[0]==='s')surahAt[l[1]]=i;else if(l[0]!=='b')for(const w of l[1])if(!(w[1] in ayahAt))ayahAt[w[1]]=i});
+ const s=el('section','page'),sh=el('div','sheet'),f=el('div','frame');sh.append(f,el('div','num',i+1));s.append(sh);$('main').append(s);return s});
+let size=20,typ=0;
+function render(i){
+ const f=pages[i].querySelector('.frame');if(f.firstChild)return;
+ for(const l of P[i]){
+  const d=el('div','line');f.append(d);
+  if(l[0]==='s'){d.className='line s c';d.append(el('span','w',(RIW_?'سورة ':'سُوۡرَةُ ')+SURAHS[l[1]-1][0]));continue}
+  if(l[0]==='b'){d.className='line c';{const w=el('span','w');put(w,l[1]);d.append(w)}continue}
+  if(l[0])d.classList.add('c');
+  for(const [t,ref,m] of l[1]){
+   const num=t[0]==='#',w=el('span','w'+(num?' n':''));if(num)w.append(el('b','',t.slice(1)));else put(w,t);d.append(w);
+   if(m){w.classList.add('q');w.style.borderColor=m.line;w.tabIndex=0;w.setAttribute('role','button');
+    const o=el('span','dots');for(const c of m.dots){const x=el('i');x.style.background=c;o.append(x)}w.append(o);
+    w.onclick=()=>showWord(w,m,ref);w.onkeydown=e=>{if(e.key==='Enter')w.click()}}
+  }
+ }
+ shrink(f);
+}
+const sum=l=>[...l.children].reduce((a,c)=>a+c.getBoundingClientRect().width,0);
+function shrink(f){const L=[...f.children];L.forEach(l=>l.style.fontSize='');
+ const R=L.map(l=>[sum(l)+(l.children.length-1)*size*.08,l.clientWidth-10]);
+ L.forEach((l,i)=>{const [n,w]=R[i];if(n>w)l.style.fontSize=(size*w/n*.99)+'px'})}
+function measure(){
+ const c=el('div');c.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:30px ${QF};direction:rtl`;document.body.append(c);const rows=[],gap=GL?6.6:4.8;
+ for(let i=3;i<N;i+=17)for(const l of P[i]){if(l[0]==='s'||l[0]==='b'||l[0])continue;
+  const d=el('div');d.style.display='block';for(const w of l[1]){const x=el('span','w'+(w[0][0]==='#'?' n':''));x.style.display='inline-block';if(w[0][0]==='#'){x.append(el('b','',w[0].slice(1)))}else put(x,w[0]);d.append(x)}
+  c.append(d);rows.push([d,l[1].length])}
+ const need=rows.map(([d,k])=>sum(d)+(k-1)*gap);
+ c.remove();need.sort((a,b)=>a-b);typ=need[Math.floor(need.length*.8)];
+}
+function fit(){
+ const m=$('main');pages.forEach(p=>p.querySelector('.frame').replaceChildren());
+ m.style.removeProperty('--pw');m.style.removeProperty('--ph');
+ const sheet=m.querySelector('.sheet'),frame=m.querySelector('.frame');
+ const pad=sheet.clientWidth-frame.clientWidth+14,full=frame.clientWidth-14,tall=m.clientHeight-12;
+ size=Math.min(30*(full-10)/typ,(tall-40)/13/1.75,34);
+ m.style.setProperty('--pw',(Math.min(full,size*typ/30+10)+pad+6)+'px');
+ m.style.setProperty('--ph',Math.min(tall,13*size*2.5+40)+'px');
+ m.style.fontSize=size+'px';
+}
+let active=null;
+function open(title,node){$('title').textContent=title;$('body').replaceChildren(node);$('body').scrollTop=0;
+ if(!$('veil').classList.contains('open')){$('veil').classList.add('open');history.pushState({m:1},'')}}
+function hide(){$('veil').classList.remove('open');if(active)active.classList.remove('on');active=null}
+function close(){if(history.state&&history.state.m)history.back();else hide()}
+addEventListener('popstate',hide);$('x').onclick=close;$('veil').onclick=e=>{if(e.target===$('veil'))close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let marking=store.get('marking')!=='off';document.body.classList.toggle('plain',!marking);
+function toggleRow(){const l=el('label','switch'),i=el('input');i.type='checkbox';i.checked=marking;
+ i.onchange=()=>{marking=i.checked;store.set('marking',marking?'on':'off');document.body.classList.toggle('plain',!marking)};l.append(el('span','','Underlines and tap for details'),i);return l}
+function showWord(w,m,ref){
+ if(!marking)return;
+ active=w;w.classList.add('on');const box=el('div','ar');
+ for(const id of m.ids){const c=DATA.cards[id];if(!c)continue;const k=el('div','card'),h=el('div','head'),t=el('span','tag',c[1]);t.style.background=DATA.cats[c[1]];h.append(el('b','',c[0]),t);
+  const b=el('div');b.innerHTML=DATA.html[c[2]];k.append(h,b);box.append(k)}
+ const [a,v]=ref.split(':');
+ if(RIW_){const n=el('div','now',w.childNodes[0].textContent);n.style.fontFamily=QF;const sm=el('small','',CUR[1]+' text. The card below is from the site and covers all readers.');sm.dir='ltr';n.append(sm);box.prepend(n)}
+ open('Surah '+a+(v==='0'?'':', ayah '+v)+(RIW_&&m.hafs&&m.hafs!==ref?' (Hafs '+m.hafs.split(':')[1]+')':''),box);
+}
+function jump(i){if(i==null)return;hide();if(history.state&&history.state.m)history.back();setTimeout(()=>go(i),60)}
+const JUZ=['1:1','2:142','2:253','3:92','4:24','4:148','5:83','6:111','7:88','8:41','9:94','11:6','12:53','15:1','17:1','18:75','21:1','23:1','25:21','27:60','29:45','33:31','36:22','39:32','41:47','46:1','51:31','58:1','67:1','78:1'];
+function tabs(box,list){const bar=el('div','tabs'),pane=el('div');box.append(bar,pane);
+ list.forEach(([name,make],i)=>{const b=el('button','',name);b.onclick=()=>{[...bar.children].forEach(x=>x.classList.toggle('sel',x===b));pane.replaceChildren(make());$('body').scrollTop=0};bar.append(b);if(!i)b.click()})}
+function field(ph,type){const i=el('input');i.placeholder=ph;i.type=type||'search';return i}
+function surahTab(){const d=el('div'),q=field('Search name or number'),r=el('div','list');q.className='wide';
+ const draw=()=>{r.replaceChildren();const bare=x=>x.replace(/[\u064b-\u065f\u0670\u06d6-\u06ed]/g,'').replace(/[أإآٱ]/g,'ا'),v=bare(q.value.trim());SURAHS.forEach(([n],i)=>{if(v&&!String(i+1).startsWith(v)&&!bare(n).includes(v)&&!bare(DATA.surahs[i][0]).includes(v))return;const b=el('button');b.append(el('span','',i+1),el('span','nm',n));b.onclick=()=>jump(surahAt[i+1]);r.append(b)})};
+ q.oninput=draw;draw();d.append(q,r);return d}
+function juzTab(){const r=el('div','row');JUZ.forEach((ref,i)=>{const b=el('button','','Juz '+(i+1));b.onclick=()=>jump(GL&&RIW_.juz?RIW_.juz[i]:hafsAt[ref]);r.append(b)});return r}
+function goTab(){const d=el('div');
+ d.append(el('h3','','Ayah'));let r=el('div','row');const sel=el('select'),a=field('Ayah','number'),g=el('button','','Go');
+ SURAHS.forEach(([n],i)=>{const o=el('option','',(i+1)+'. '+n);o.value=i+1;sel.append(o)});
+ g.onclick=()=>jump(ayahAt[sel.value+':'+(+a.value||1)]);r.append(sel,a,g);d.append(r,el('h3','','Page (1–'+N+')'));
+ r=el('div','row');const p=field('Page','number'),g2=el('button','','Go');g2.onclick=()=>{const v=+p.value;if(v>=1&&v<=N)jump(v-1)};r.append(p,g2);d.append(r);return d}
+$('menu').onclick=()=>{const box=el('div');box.append(toggleRow());open('Contents',box);tabs(box,[['Surah',surahTab],['Juz',juzTab],['Go to',goTab]])};
+function colours(){const box=el('div'),sec=(t,o)=>{box.append(el('h3','',t));const r=el('div','row');r.style.direction='rtl';for(const k in o){const s=el('span','key'),i=el('i');i.style.background=o[k];s.append(i,el('span','',k));r.append(s)}box.append(r)};
+ sec('Dots: readers',DATA.readers);sec('Underlines: type of difference',DATA.cats);return box}
+function terms(){const d=el('div'),q=field('Search Arabic or English'),r=el('div');q.className='wide';
+ const strip=x=>x.toLowerCase().replace(/[\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا');
+ const draw=()=>{r.replaceChildren();const v=strip(q.value.trim());for(const [head,list] of GLOSSARY){const hit=list.filter(x=>strip(x.join(' ')).includes(v));if(!hit.length)continue;r.append(el('h3','gh',head));
+  for(const [ar,name,mean] of hit){const k=el('div','term'),t=el('div','th');const a=el('b','',ar);a.dir='rtl';t.append(el('span','',name),a);k.append(t,el('p','',mean));r.append(k)}}
+  if(!r.firstChild)r.append(el('p','','No match.'))};
+ q.oninput=draw;draw();d.append(q,r);return d}
+$('riwb').textContent=CUR[1];
+$('riwb').onclick=()=>{const box=el('div'),list=el('div','list');
+ for(const [k,en,ar] of RIWS){const b=el('button',k===RIW_KEY?'sel':'');b.append(el('span','',en+(k==='hafs'?' (IndoPak)':'')),el('span','nm',ar));
+  b.onclick=()=>{if(k===RIW_KEY)return close();store.set('riw',k);store.set('page',idx+1);location.reload()};list.append(b)}
+ box.append(toggleRow(),list);open('Riwayah',box)};
+$('keyb').onclick=()=>{const box=el('div');open('Key',box);tabs(box,[['Colours',colours],['Meanings',terms]])};
+const M=$('main');
+let idx=0,ready=false;
+function around(){for(let i=0;i<N;i++){if(Math.abs(i-idx)<=2)render(i);else if(Math.abs(i-idx)>5){const f=pages[i].querySelector('.frame');if(f.firstChild)f.replaceChildren()}}}
+function label(){$('where').textContent='Page '+(idx+1);store.set('page',idx+1)}
+function go(i,behavior='instant'){if(behavior==='instant'){idx=i;around();label()}pages[i].scrollIntoView({behavior,inline:'start',block:'nearest'})}
+function track(){if(!ready)return;const i=Math.max(0,Math.min(N-1,Math.round(Math.abs(M.scrollLeft)/M.clientWidth)));if(i!==idx){idx=i;around();label()}}
+const saved=Math.min(N,Math.max(1,+store.get('page')||1))-1;
+document.fonts.load('30px '+QF,GL?'\uE001':'بسم').then(()=>{measure();fit();go(saved);ready=true;M.addEventListener('scroll',track,{passive:true})});
+addEventListener('keydown',e=>{if($('veil').classList.contains('open'))return;const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d&&pages[idx+d]){e.preventDefault();go(idx+d,'smooth')}});
+let t;addEventListener('resize',()=>{ready=false;clearTimeout(t);t=setTimeout(()=>{fit();go(idx);ready=true},150)});
+}
+if(RIW_KEY==='hafs')startApp();else{const t=document.createElement('script');t.src='r_'+RIW_KEY+'.js';t.onload=startApp;t.onerror=()=>{RIW_KEY='hafs';startApp()};document.head.append(t)}
+if('serviceWorker' in navigator){const had=navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js');if(had)navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true})}
+</script></body></html>
